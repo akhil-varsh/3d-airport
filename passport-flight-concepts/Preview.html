@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AV101 • Flight concepts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fdf5dd;background:#101e1c;font:clamp(14px,1.05vw,18px)/1.3 system-ui,sans-serif}
+main{display:grid;place-items:center;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;height:100dvh;padding:16px 3vw 20px}
+header,footer{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+header strong{letter-spacing:-.03em}header small{margin-left:10px;color:#b2c2b9}
+button,a{background:#213432;color:inherit;font:inherit;font-weight:600;border-radius:44px;padding:10px 17px;cursor:pointer;text-decoration:none;white-space:nowrap;border:1px solid #ffffff19}
+button:hover,a:hover{background:#39514d}
+button:focus-visible,a:focus-visible{outline:3px solid gold;outline-offset:2px}
+[aria-current=true]{background:#fff2cf;color:#162b24}[aria-current=true]:hover{background:white}
+#music{display:flex;align-items:center;gap:9px}
+#music[aria-pressed=true]{background:#b5e7c7;color:#16312a}
+#music i{width:14px;height:13px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px);clip-path:polygon(0 20%,20% 35%,37% 0,60% 40%,84% 10%,100% 15%,100% 80%,70% 66%,40% 100%,22% 61%,0 70%)}
+#music[aria-pressed=true] i{animation:beat 900ms alternate infinite}@keyframes beat{to{scale:1 .58}}
+section{width:100%;height:100%;display:grid;place-items:center;position:relative}
+img{max-height:100%;max-width:100%;border-radius:9px;position:absolute;box-shadow:0 9px 24px #0003;cursor:zoom-in}
+nav{display:flex;gap:6px}
+nav button{font-size:.9em}
+nav b{font:12px monospace;margin-right:7px;opacity:.73}
+#note{margin:0;text-align:right;max-width:480px;line-height:1.4;color:#ccddd6}
+@media(max-width:1080px){footer{flex-direction:column}#note{text-align:center;min-height:2.8em}main{gap:12px}}
+@media(max-width:660px){header small{display:none}nav{display:grid;grid-template-columns:1fr 1fr}main{min-height:100dvh;height:auto;grid-template-rows:auto auto auto;align-content:center;gap:22px}section{height:min(61vw,50dvh)}header{width:96%}#note{padding:0 3vw}nav button{padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<main>
+<header><strong>AV101 &nbsp;·&nbsp; Flight studies <small>Four concept frames</small></strong><button id="music" aria-pressed="false"><i></i><span>Play music</span></button></header>
+<section aria-label="Concept frame">
+<img src="01-departure.png" alt="Akhilvarsh’s new portrait and the plane taking off at sunset.">
+<img hidden src="02-in-flight.png" alt="The red-tailed jet casts a shadow over the curling education page.">
+<img hidden src="03-landing.png" alt="Plane and raised chart on the financial analytics project spread.">
+<img hidden src="04-arrival.png" alt="The flight path ends at the contact links after four project stamps.">
+</section>
+<footer><nav aria-label="Review stills"><button aria-current="true"><b>01</b>Departure</button><button><b>02</b>Page turn</button><button><b>03</b>Project</button><button><b>04</b>Arrival</button></nav>
+<p id="note" aria-live="polite"></p></footer></main>
+<audio src="Window-Light.mp3" preload="metadata"></audio>
+<script>
+const frames=Array.from(document.images),tabs=Array.from(document.querySelectorAll("nav button"));
+let current=0;
+const notes=["The jet lifts off from the sunset as the reader starts to turn the page.","The jet follows the fold. Reversing the drag takes it back to the sunset.","Chart layers rise as the plane lands. The reader chooses when to stamp the project.","Each collected stamp lights one point along the route to the contact page."];
+function select(index){current=(index+4)%4;frames.forEach((f,i)=>{f.hidden=i!==current;tabs[i].setAttribute("aria-current",String(i===current))});document.getElementById("note").textContent=notes[current]}
+tabs.forEach((tab,i)=>tab.onclick=()=>select(i));
+frames.forEach(img=>img.onclick=()=>window.open(img.src,"_blank","noopener"));
+window.onkeydown=e=>{if(e.key==="ArrowRight")select(current+1);if(e.key==="ArrowLeft")select(current-1)};
+select(0);
+const audio=document.querySelector("audio"),music=document.querySelector("#music");
+music.onclick=()=>{if(audio.paused)audio.play();else audio.pause()};
+function sync(){music.setAttribute("aria-pressed",String(!audio.paused));music.querySelector("span").textContent=audio.paused?"Play music":"Pause music"}
+audio.onplay=sync;audio.onpause=sync;audio.onended=sync;
+</script></html>

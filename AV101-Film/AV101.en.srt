@@ -1,0 +1,50 @@
+1
+00:00:00,640 --> 00:00:02,837
+Now boarding, flight AV101.
+
+2
+00:00:06,040 --> 00:00:07,683
+Window seat? It's yours.
+
+3
+00:00:09,310 --> 00:00:12,446
+Meet Akhilvarsh.
+An AI builder from Hyderabad.
+
+4
+00:00:13,170 --> 00:00:14,072
+Pick a stamp.
+
+5
+00:00:14,660 --> 00:00:15,684
+Machine learning.
+
+6
+00:00:16,100 --> 00:00:17,849
+That's Pip. He's already coding.
+
+7
+00:00:18,480 --> 00:00:21,509
+Two hundred thousand order lines,
+turned into answers.
+
+8
+00:00:21,780 --> 00:00:24,255
+Financial research,
+with a source you can check.
+
+9
+00:00:24,880 --> 00:00:27,680
+Three AI agents, scoring a system design
+
+10
+00:00:27,680 --> 00:00:29,488
+in about seventy-five seconds.
+
+11
+00:00:31,220 --> 00:00:33,289
+Four projects. One passport.
+
+12
+00:00:36,080 --> 00:00:37,424
+Where should we go next?
